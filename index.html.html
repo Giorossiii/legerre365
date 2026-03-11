@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leggere 365 — Projeção Anual Completa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0F1117;--surf:#1A1D27;--surf2:#232736;--cream:#F5F0E8;--gold:#C9A84C;--clay:#B07C5A;--red:#E05C5C;--green:#5CB87A;--muted:#6B7280; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+  .container{max-width:720px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  .hero{padding:72px 0 56px;text-align:center;animation:fadeDown 0.8s ease both}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);border-radius:100px;padding:6px 16px;margin-bottom:28px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(32px,6vw,54px);line-height:1.15;margin-bottom:20px}
+  .hero h1 em{color:var(--gold);font-style:italic}
+  .hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:520px;margin:0 auto 36px}
+  .hero-credential{display:inline-flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--surf2);border-radius:100px;padding:10px 20px;font-size:13px;color:var(--muted)}
+  .hero-credential strong{color:var(--cream)}
+  .preview-section{background:var(--surf);border:1px solid var(--surf2);border-radius:16px;padding:32px;margin-bottom:40px;animation:fadeUp 0.8s ease 0.2s both;position:relative;overflow:hidden}
+  .preview-section::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--clay),var(--gold))}
+  .preview-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:24px}
+  .dash-preview{background:var(--bg);border-radius:10px;padding:20px;border:1px solid var(--surf2)}
+  .dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .dash-title{font-family:'Playfair Display',serif;font-size:16px}
+  .dash-year{font-family:'DM Mono',monospace;font-size:12px;color:var(--gold);background:rgba(201,168,76,0.1);padding:4px 12px;border-radius:20px}
+  .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+  .kpi{background:var(--surf);border-radius:8px;padding:14px;border:1px solid var(--surf2)}
+  .kpi .kpi-label{font-size:10px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+  .kpi .kpi-val{font-family:'DM Mono',monospace;font-size:16px;font-weight:500}
+  .kpi .kpi-val.pos{color:var(--green)}.kpi .kpi-val.gold{color:var(--gold)}.kpi .kpi-val.clay{color:var(--clay)}
+  .months-bar{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:64px;align-items:flex-end}
+  .month-col{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .month-bar{width:100%;border-radius:3px 3px 0 0}
+  .month-bar.positive{background:var(--green)}.month-bar.negative{background:var(--red)}
+  .month-col span{font-family:'DM Mono',monospace;font-size:8px;color:var(--muted)}
+  .features-section{margin-bottom:40px;animation:fadeUp 0.8s ease 0.3s both}
+  .features-title{font-family:'Playfair Display',serif;font-size:clamp(22px,3.5vw,30px);margin-bottom:8px;text-align:center}
+  .features-sub{color:var(--muted);text-align:center;font-size:15px;margin-bottom:28px}
+  .features-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .feature-item{background:var(--surf);border:1px solid var(--surf2);border-radius:12px;padding:20px}
+  .feature-icon{font-size:24px;margin-bottom:10px;display:block}
+  .feature-item h4{font-size:14px;font-weight:600;margin-bottom:6px}
+  .feature-item p{font-size:13px;color:var(--muted);line-height:1.5}
+  .for-who{margin-bottom:40px;animation:fadeUp 0.8s ease 0.4s both}
+  .for-who h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:20px;text-align:center}
+  .who-list{display:flex;flex-direction:column;gap:10px}
+  .who-item{background:var(--surf);border:1px solid var(--surf2);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:12px;font-size:14px}
+  .who-check{width:22px;height:22px;border-radius:50%;background:rgba(92,184,122,0.12);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+  .offer-section{background:var(--surf);border:1px solid var(--surf2);border-radius:16px;overflow:hidden;margin-bottom:40px;animation:fadeUp 0.8s ease 0.5s both;position:relative}
+  .offer-section::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--clay),var(--gold))}
+  .offer-body{padding:36px 40px}
+  .offer-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:24px;display:block}
+  .price-main{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:24px}
+  .price-main .original{font-size:14px;color:var(--muted);text-decoration:line-through;margin-bottom:4px}
+  .price-main .promo{font-family:'Playfair Display',serif;font-size:44px;color:var(--gold);line-height:1}
+  .price-main .promo span{font-size:18px;font-family:'DM Sans',sans-serif;color:var(--muted)}
+  .price-main .right .tag{background:rgba(92,184,122,0.12);color:var(--green);font-size:13px;font-weight:500;padding:6px 14px;border-radius:20px;display:inline-block;margin-bottom:6px}
+  .price-main .right .note{font-size:12px;color:var(--muted)}
+  .includes{margin-bottom:24px}
+  .includes-title{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+  .include-item{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:14px}
+  .include-item svg{flex-shrink:0;color:var(--green)}
+  .btn-main{display:block;width:100%;background:linear-gradient(135deg,var(--gold),var(--clay));color:var(--bg);text-align:center;padding:20px;border-radius:12px;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer;border:none;transition:transform 0.2s,box-shadow 0.2s;margin-bottom:16px;box-shadow:0 8px 28px rgba(201,168,76,0.3);letter-spacing:0.3px}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(201,168,76,0.4)}
+  .trust-row{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .trust-item{display:flex;align-items:center;gap:5px}
+  .faq-section{margin-bottom:60px;animation:fadeUp 0.8s ease 0.6s both}
+  .faq-section h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:20px;text-align:center}
+  .faq-item{background:var(--surf);border:1px solid var(--surf2);border-radius:10px;margin-bottom:8px;overflow:hidden}
+  .faq-q{width:100%;background:none;border:none;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:16px 20px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .faq-q .arrow{font-size:16px;color:var(--gold);transition:transform 0.3s;flex-shrink:0}
+  .faq-q.open .arrow{transform:rotate(180deg)}
+  .faq-a{padding:0 20px;max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s}
+  .faq-a.open{max-height:200px;padding:0 20px 16px}
+  .faq-a p{font-size:14px;color:var(--muted);line-height:1.6}
+  footer{text-align:center;padding:20px 0 60px;font-size:12px;color:var(--muted)}
+  footer a{color:var(--muted);text-decoration:underline}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:540px){.hero{padding:48px 0 36px}.features-grid{grid-template-columns:1fr}.offer-body{padding:24px 20px}.price-main{flex-direction:column;align-items:flex-start}.trust-row{flex-direction:column;gap:10px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="hero-badge">✦ Upgrade exclusivo</div>
+    <h1>Você dominou o mês.<br>Agora domine o <em>ano inteiro.</em></h1>
+    <p>O Leggere 365 transforma o controle mensal que você já tem em uma visão financeira completa de 12 meses — com metas, projeções e um painel que mostra sua evolução em tempo real.</p>
+    <div class="hero-credential">
+      <span>📊</span>
+      <span>Método criado por ex-<strong>PwC</strong> · Acesso vitalício à planilha</span>
+    </div>
+  </div>
+
+  <div class="preview-section">
+    <p class="preview-label">Preview do painel Leggere 365</p>
+    <div class="dash-preview">
+      <div class="dash-header">
+        <span class="dash-title">Painel Anual</span>
+        <span class="dash-year">2025</span>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-label">Economia anual</div><div class="kpi-val pos">R$ 8.240</div></div>
+        <div class="kpi"><div class="kpi-label">Meta Q3</div><div class="kpi-val gold">74%</div></div>
+        <div class="kpi"><div class="kpi-label">Melhor mês</div><div class="kpi-val clay">Julho</div></div>
+      </div>
+      <div class="months-bar">
+        <div class="month-col"><div class="month-bar positive" style="height:38px"></div><span>Jan</span></div>
+        <div class="month-col"><div class="month-bar positive" style="height:28px"></div><span>Fev</span></div>
+        <div class="month-col"><div class="month-bar negative" style="height:18px"></div><span>Mar</span></div>
+        <div class="month-col"><div class="month-bar positive" style="height:42px"></div><span>Abr</span></div>
+        <div class="month-col"><div class="month-bar positive" style="height:34px"></div><span>Mai</span></div>
+        <div class="month-col"><div class="month-bar positive" style="height:30px"></div><span>Jun</span></div>
+        <div class="month-col"><div class="month-bar positive" style="height:56px"></div><span>Jul</span></div>
+        <div class="month-col"><div class="month-bar positive" style="height:44px"></div><span>Ago</span></div>
+        <div class="month-col"><div class="month-bar negative" style="height:14px"></div><span>Set</span></div>
+        <div class="month-col"><div class="month-bar positive" style="height:36px"></div><span>Out</span></div>
+        <div class="month-col"><div class="month-bar positive" style="height:40px"></div><span>Nov</span></div>
+        <div class="month-col"><div class="month-bar positive" style="height:32px"></div><span>Dez</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-section">
+    <h2 class="features-title">O que você ganha com o 365</h2>
+    <p class="features-sub">Tudo que está no Basic, mais quatro módulos que mudam a perspectiva.</p>
+    <div class="features-grid">
+      <div class="feature-item"><span class="feature-icon">📅</span><h4>Projeção anual</h4><p>Veja para onde seu dinheiro vai nos próximos 12 meses com base nos seus padrões reais de gasto.</p></div>
+      <div class="feature-item"><span class="feature-icon">🎯</span><h4>Metas trimestrais</h4><p>Defina objetivos por trimestre e acompanhe o progresso com indicadores visuais automáticos.</p></div>
+      <div class="feature-item"><span class="feature-icon">📈</span><h4>Painel de evolução</h4><p>Gráfico mensal comparativo que mostra sua melhora ao longo do tempo — mês a mês, ao vivo.</p></div>
+      <div class="feature-item"><span class="feature-icon">🔄</span><h4>Comparativo mensal</h4><p>Janeiro vs Fevereiro, Setembro vs Outubro. Identifique os meses que te custam mais e por quê.</p></div>
+    </div>
+  </div>
+
+  <div class="for-who">
+    <h3>O Leggere 365 é para você se...</h3>
+    <div class="who-list">
+      <div class="who-item"><div class="who-check">✓</div>Você já tentou controlar as finanças, mas sente que falta visão de longo prazo</div>
+      <div class="who-item"><div class="who-check">✓</div>Você quer saber onde vai estar financeiramente em dezembro</div>
+      <div class="who-item"><div class="who-check">✓</div>Você tem metas (viagem, reserva, investimento) mas não sabe quando vai chegar lá</div>
+      <div class="who-item"><div class="who-check">✓</div>Você quer parar de repetir os mesmos erros todo mês sem perceber</div>
+    </div>
+  </div>
+
+  <div class="offer-section">
+    <div class="offer-body">
+      <span class="offer-tag">Oferta de upgrade · Acesso imediato</span>
+      <div class="price-main">
+        <div class="left"><p class="original">Valor normal: R$ 147</p><p class="promo">R$ 97 <span>/ único</span></p></div>
+        <div class="right"><div class="tag">Você economiza R$ 50</div><p class="note">Pagamento único · Sem mensalidade</p></div>
+      </div>
+      <div class="includes">
+        <p class="includes-title">Incluído nesta compra</p>
+        <div class="include-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Planilha Leggere 365 — projeção anual completa</div>
+        <div class="include-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Painel de metas trimestrais com progresso visual</div>
+        <div class="include-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Comparativo mês a mês automático</div>
+        <div class="include-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Guia de uso rápido incluso</div>
+        <div class="include-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Acesso vitalício · Atualizações inclusas</div>
+      </div>
+      <!-- Botões de upsell Cakto -->
+      <style>
+        cakto-upsell-accept::part(button) {
+          display: block;
+          width: 100%;
+          background: linear-gradient(135deg, #C9A84C, #B07C5A) !important;
+          color: #0F1117 !important;
+          text-align: center;
+          padding: 20px;
+          border-radius: 12px;
+          font-size: 17px;
+          font-weight: 600;
+          border: none;
+          cursor: pointer;
+          margin-bottom: 12px;
+          box-shadow: 0 8px 28px rgba(201,168,76,0.3);
+          letter-spacing: 0.3px;
+          font-family: 'DM Sans', sans-serif;
+        }
+        cakto-upsell-reject::part(button) {
+          display: block;
+          width: 100%;
+          background: none !important;
+          border: none !important;
+          color: #6B7280 !important;
+          font-size: 13px;
+          text-align: center;
+          cursor: pointer;
+          padding: 8px;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+          font-family: 'DM Sans', sans-serif;
+        }
+      </style>
+      <cakto-upsell-buttons>
+        <cakto-upsell-accept
+          bg-color="#C9A84C"
+          text-color="#0F1117"
+          upsell-accept-url="https://leggereobgsimp.netlify.app"
+          offer-id="38wankc"
+          app-base-url="https://app.cakto.com.br"
+          offer-type="upsell"
+          upsell-reject-url="https://leggereobgsimp.netlify.app"
+        >
+          Sim, quero o Leggere 365 por R$ 97
+        </cakto-upsell-accept>
+        <cakto-upsell-reject
+          upsell-reject-url="https://leggere90.netlify.app"
+        >
+          Não, prefiro ficar só com o Leggere 30
+        </cakto-upsell-reject>
+      </cakto-upsell-buttons>
+      <script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+
+      <div class="trust-row" style="margin-top:16px">
+        <div class="trust-item">🔒 Compra segura</div>
+        <div class="trust-item">📧 Acesso por e-mail</div>
+        <div class="trust-item">♾️ Acesso vitalício</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-section">
+    <h3>Perguntas frequentes</h3>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Preciso ter o Leggere 30 para usar o 365?<span class="arrow">▾</span></button>
+      <div class="faq-a"><p>Não é obrigatório, mas o 365 é complementar ao Basic. Ele já inclui o controle mensal e expande com projeção anual, metas e evolução. Se você tem o Basic, o 365 simplesmente adiciona os módulos anuais.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Como recebo o acesso?<span class="arrow">▾</span></button>
+      <div class="faq-a"><p>Após a compra, você recebe um e-mail com o link do Google Drive. A planilha é sua — você faz uma cópia e usa no seu próprio Google Drive, sem compartilhar dados com ninguém.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Funciona no celular?<span class="arrow">▾</span></button>
+      <div class="faq-a"><p>Sim. O Google Sheets funciona no app do celular (Android e iOS). A planilha foi pensada para uso no desktop, mas é perfeitamente funcional no mobile para consulta e lançamento rápido.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Precisa de conhecimento em Excel?<span class="arrow">▾</span></button>
+      <div class="faq-a"><p>Não. A planilha é plug-and-play: você só preenche os campos indicados. Os cálculos, gráficos e projeções acontecem automaticamente.</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 Leggere 30 · <a href="#">Suporte</a> · <a href="#">Política de Privacidade</a></footer>
+
+<script>
+function toggleFaq(btn){const a=btn.nextElementSibling;const isOpen=btn.classList.contains('open');document.querySelectorAll('.faq-q').forEach(b=>b.classList.remove('open'));document.querySelectorAll('.faq-a').forEach(a=>a.classList.remove('open'));if(!isOpen){btn.classList.add('open');a.classList.add('open');}}
+</script>
+</body>
+</html>
